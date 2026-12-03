@@ -5,564 +5,674 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yoca Information Center</title>
+
 <style>
 :root {
-  --bg: #0b0b10;
-  --panel: #12121b;
-  --panel2: #191925;
-  --border: #29293a;
-  --text: #f4f4fa;
-  --muted: #9292a8;
-  --accent: #9874ff;
-  --accent2: #7048e8;
+  --bg:#0b0b10;
+  --panel:#12121b;
+  --panel2:#191925;
+  --border:#29293a;
+  --text:#f4f4fa;
+  --muted:#9292a8;
+  --accent:#9874ff;
+  --accent2:#7048e8;
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, "Noto Sans JP", sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,"Noto Sans JP",sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
 }
 
-button, input {
-  font: inherit;
+button,input {
+  font:inherit;
 }
 
 button {
-  cursor: pointer;
+  cursor:pointer;
 }
 
 .sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 250px;
-  height: 100vh;
-  padding: 28px 18px;
-  background: #101018;
-  border-right: 1px solid var(--border);
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  transition: transform .3s ease;
+  position:fixed;
+  top:0;
+  left:0;
+  width:250px;
+  height:100vh;
+  padding:28px 18px;
+  background:#101018;
+  border-right:1px solid var(--border);
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  transition:transform .3s ease;
+  overflow-y:auto;
 }
 
 .logo {
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -.7px;
-  margin: 4px 8px 5px;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.7px;
+  margin:4px 8px 5px;
 }
 
 .logo span {
-  color: var(--accent);
+  color:var(--accent);
 }
 
 .logo-sub {
-  color: var(--muted);
-  font-size: 11px;
-  margin: 0 8px 35px;
-  letter-spacing: 1.5px;
+  color:var(--muted);
+  font-size:11px;
+  margin:0 8px 35px;
+  letter-spacing:1.5px;
 }
 
 .nav-label {
-  color: #77778d;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin: 0 10px 12px;
+  color:#77778d;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:0 10px 12px;
 }
 
 .nav {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
 }
 
 .nav button {
-  background: transparent;
-  border: 1px solid transparent;
-  color: #aaaabd;
-  padding: 13px 14px;
-  text-align: left;
-  border-radius: 10px;
-  font-size: 14px;
-  transition: .2s;
+  background:transparent;
+  border:1px solid transparent;
+  color:#aaaabd;
+  padding:13px 14px;
+  text-align:left;
+  border-radius:10px;
+  font-size:14px;
+  transition:.2s;
 }
 
 .nav button:hover {
-  background: #1b1b29;
-  color: white;
+  background:#1b1b29;
+  color:white;
 }
 
 .nav button.active {
-  background: #211b38;
-  border-color: #493875;
-  color: white;
+  background:#211b38;
+  border-color:#493875;
+  color:white;
 }
 
 .nav button.active .nav-icon {
-  color: var(--accent);
+  color:var(--accent);
 }
 
 .nav-icon {
-  display: inline-block;
-  width: 27px;
-  font-size: 16px;
+  display:inline-block;
+  width:27px;
+  font-size:16px;
 }
 
 .sidebar-bottom {
-  margin-top: auto;
-  color: #77778d;
-  font-size: 11px;
-  line-height: 1.8;
-  padding: 12px 8px;
+  margin-top:auto;
+  color:#77778d;
+  font-size:11px;
+  line-height:1.8;
+  padding:25px 8px 12px;
 }
 
 .main {
-  margin-left: 250px;
-  min-height: 100vh;
+  margin-left:250px;
+  min-height:100vh;
 }
 
 .topbar {
-  height: 72px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 38px;
-  background: rgba(11,11,16,.92);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(12px);
+  height:72px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 38px;
+  background:rgba(11,11,16,.92);
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter:blur(12px);
 }
 
 .breadcrumb {
-  color: var(--muted);
-  font-size: 13px;
+  color:var(--muted);
+  font-size:13px;
 }
 
 .breadcrumb span {
-  color: white;
+  color:white;
 }
 
 .top-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
 .language {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  color: white;
-  border-radius: 8px;
-  padding: 9px 12px;
-  font-size: 12px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:white;
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:12px;
 }
 
 .menu-toggle {
-  display: none;
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  color: white;
-  border-radius: 9px;
-  width: 40px;
-  height: 40px;
-  font-size: 20px;
+  display:none;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:white;
+  border-radius:9px;
+  width:40px;
+  height:40px;
+  font-size:20px;
 }
 
 .content {
-  max-width: 1250px;
-  padding: 42px 38px 70px;
-  margin: auto;
+  max-width:1250px;
+  padding:42px 38px 70px;
+  margin:auto;
 }
 
 .page {
-  display: none;
-  animation: appear .25s ease;
+  display:none;
+  animation:appear .25s ease;
 }
 
 .page.active {
-  display: block;
+  display:block;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {opacity:0;transform:translateY(7px);}
+  to {opacity:1;transform:translateY(0);}
 }
 
 .eyebrow {
-  color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 3px;
-  font-weight: bold;
-  margin-bottom: 13px;
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
+  margin-bottom:13px;
 }
 
 .page-title {
-  font-size: clamp(28px, 4vw, 42px);
-  font-weight: 800;
-  letter-spacing: -1px;
-  margin-bottom: 12px;
+  font-size:clamp(28px,4vw,42px);
+  font-weight:800;
+  letter-spacing:-1px;
+  margin-bottom:12px;
 }
 
 .page-description {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-  max-width: 720px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  max-width:720px;
 }
 
 .hero {
   background:
-    radial-gradient(ellipse at 85% 20%, rgba(133,95,255,.24), transparent 45%),
+    radial-gradient(ellipse at 85% 20%,rgba(133,95,255,.24),transparent 45%),
     linear-gradient(135deg,#191629,#11111a 65%);
-  border: 1px solid #34304b;
-  border-radius: 18px;
-  padding: 45px;
-  margin-bottom: 35px;
-  position: relative;
-  overflow: hidden;
+  border:1px solid #34304b;
+  border-radius:18px;
+  padding:45px;
+  margin-bottom:35px;
+  position:relative;
+  overflow:hidden;
 }
 
 .hero::after {
-  content: "Y";
-  position: absolute;
-  right: 45px;
-  top: 0;
-  font-size: 240px;
-  line-height: 1;
-  font-weight: 900;
-  color: rgba(160,130,255,.055);
-  pointer-events: none;
+  content:"Y";
+  position:absolute;
+  right:45px;
+  top:0;
+  font-size:240px;
+  line-height:1;
+  font-weight:900;
+  color:rgba(160,130,255,.055);
+  pointer-events:none;
 }
 
 .hero h1 {
-  font-size: clamp(30px, 5vw, 52px);
-  letter-spacing: -2px;
-  margin-bottom: 14px;
-  position: relative;
-  z-index: 1;
+  font-size:clamp(30px,5vw,52px);
+  letter-spacing:-2px;
+  margin-bottom:14px;
+  position:relative;
+  z-index:1;
 }
 
 .hero h1 span {
-  color: var(--accent);
+  color:var(--accent);
 }
 
 .hero p {
-  color: #aaa8c0;
-  font-size: 14px;
-  line-height: 1.9;
-  max-width: 560px;
-  position: relative;
-  z-index: 1;
+  color:#aaa8c0;
+  font-size:14px;
+  line-height:1.9;
+  max-width:560px;
+  position:relative;
+  z-index:1;
 }
 
 .hero-tag {
-  display: inline-block;
-  color: #c7b7ff;
-  border: 1px solid #514275;
-  background: #29213e;
-  border-radius: 30px;
-  padding: 7px 12px;
-  font-size: 10px;
-  letter-spacing: 1px;
-  margin-bottom: 22px;
+  display:inline-block;
+  color:#c7b7ff;
+  border:1px solid #514275;
+  background:#29213e;
+  border-radius:30px;
+  padding:7px 12px;
+  font-size:10px;
+  letter-spacing:1px;
+  margin-bottom:22px;
+}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#14251e;
+  border:1px solid #28553d;
+  color:#8de5ad;
+  border-radius:30px;
+  padding:8px 13px;
+  font-size:11px;
+  margin-top:22px;
+}
+
+.status-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#65dc91;
+  box-shadow:0 0 10px #65dc91;
 }
 
 .section-heading {
-  font-size: 17px;
-  font-weight: 700;
-  margin: 35px 0 16px;
+  font-size:17px;
+  font-weight:700;
+  margin:35px 0 16px;
 }
 
 .card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 15px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
 }
 
 .card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 22px;
-  transition: .2s;
-  min-width: 0;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+  transition:.2s;
+  min-width:0;
 }
 
 .card:hover {
-  border-color: #5a477e;
-  transform: translateY(-2px);
+  border-color:#5a477e;
+  transform:translateY(-2px);
 }
 
 .card-icon {
-  font-size: 23px;
-  margin-bottom: 15px;
+  font-size:23px;
+  margin-bottom:15px;
 }
 
 .card h3 {
-  font-size: 15px;
-  margin-bottom: 9px;
+  font-size:15px;
+  margin-bottom:9px;
 }
 
 .card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
 }
 
 .card-link {
-  margin-top: 15px;
-  color: #b9a5ff;
-  font-size: 12px;
-  background: none;
-  border: none;
-  text-align: left;
+  margin-top:15px;
+  color:#b9a5ff;
+  font-size:12px;
+  background:none;
+  border:none;
+  text-align:left;
 }
 
 .notice {
-  background: #171526;
-  border: 1px solid #37304e;
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 17px 19px;
-  margin-top: 25px;
-  color: #c4bedb;
-  font-size: 12px;
-  line-height: 1.9;
+  background:#171526;
+  border:1px solid #37304e;
+  border-left:3px solid var(--accent);
+  border-radius:10px;
+  padding:17px 19px;
+  margin-top:25px;
+  color:#c4bedb;
+  font-size:12px;
+  line-height:1.9;
 }
 
 .info-list {
-  display: grid;
-  gap: 12px;
-  margin-top: 25px;
+  display:grid;
+  gap:12px;
+  margin-top:25px;
 }
 
 .info-item {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
 }
 
 .info-item h3 {
-  font-size: 14px;
-  margin-bottom: 8px;
+  font-size:14px;
+  margin-bottom:8px;
 }
 
 .info-item p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.step-number {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:30px;
+  height:30px;
+  border-radius:9px;
+  background:#29213e;
+  border:1px solid #514275;
+  color:#c7b7ff;
+  font-weight:bold;
+  margin-bottom:13px;
+}
+
+.news-card {
+  background:linear-gradient(135deg,#191629,#12121b);
+  border:1px solid #39304f;
+  border-radius:15px;
+  padding:25px;
+  margin-top:25px;
+}
+
+.news-date {
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:13px;
+}
+
+.news-card h2 {
+  font-size:21px;
+  line-height:1.6;
+  margin-bottom:16px;
+}
+
+.news-card p {
+  color:#c4bedb;
+  font-size:13px;
+  line-height:2;
+}
+
+.map-code {
+  background:#0d0d14;
+  border:1px solid #37304e;
+  border-radius:10px;
+  padding:16px;
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.map-code-label {
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:6px;
+}
+
+.map-code-value {
+  font-size:19px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.copy-button {
+  background:#30234e;
+  color:#d5c8ff;
+  border:1px solid #514275;
+  border-radius:8px;
+  padding:10px 13px;
+  font-size:11px;
+  flex-shrink:0;
 }
 
 .search-box {
-  display: flex;
-  gap: 10px;
-  margin-top: 30px;
-  max-width: 650px;
+  display:flex;
+  gap:10px;
+  margin-top:30px;
+  max-width:650px;
 }
 
 .search-box input {
-  flex: 1;
-  min-width: 0;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: white;
-  padding: 15px;
-  outline: none;
+  flex:1;
+  min-width:0;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:white;
+  padding:15px;
+  outline:none;
 }
 
 .search-box input:focus {
-  border-color: var(--accent);
+  border-color:var(--accent);
 }
 
 .search-box button {
-  background: var(--accent2);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 0 22px;
+  background:var(--accent2);
+  color:white;
+  border:none;
+  border-radius:10px;
+  padding:0 22px;
 }
 
 .search-results {
-  max-width: 650px;
-  margin-top: 18px;
-  display: grid;
-  gap: 10px;
+  max-width:650px;
+  margin-top:18px;
+  display:grid;
+  gap:10px;
 }
 
 .result {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 17px;
-  border-radius: 10px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:10px;
 }
 
 .result strong {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 6px;
+  display:block;
+  font-size:13px;
+  margin-bottom:6px;
 }
 
 .result p {
-  color: var(--muted);
-  font-size: 12px;
+  color:var(--muted);
+  font-size:12px;
 }
 
 .result button {
-  background: none;
-  border: none;
-  color: #b9a5ff;
-  font-size: 12px;
-  margin-top: 10px;
+  background:none;
+  border:none;
+  color:#b9a5ff;
+  font-size:12px;
+  margin-top:10px;
 }
 
 .empty {
-  color: var(--muted);
-  font-size: 13px;
-  padding: 20px 0;
+  color:var(--muted);
+  font-size:13px;
+  padding:20px 0;
 }
 
 .credit {
-  margin-top: 45px;
-  border-top: 1px solid var(--border);
-  padding-top: 25px;
-  color: #77778d;
-  font-size: 11px;
-  line-height: 2.2;
+  margin-top:45px;
+  border-top:1px solid var(--border);
+  padding-top:25px;
+  color:#77778d;
+  font-size:11px;
+  line-height:2.2;
 }
 
 .overlay {
-  display: none;
+  display:none;
 }
 
-@media (max-width: 760px) {
+@media(max-width:760px) {
   .sidebar {
-    transform: translateX(-100%);
-    width: min(280px, 82vw);
-    box-shadow: 15px 0 50px rgba(0,0,0,.35);
+    transform:translateX(-100%);
+    width:min(280px,82vw);
+    box-shadow:15px 0 50px rgba(0,0,0,.35);
   }
 
   .sidebar.open {
-    transform: translateX(0);
+    transform:translateX(0);
   }
 
   .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.65);
-    z-index: 90;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:90;
   }
 
   .overlay.show {
-    display: block;
+    display:block;
   }
 
   .main {
-    margin-left: 0;
+    margin-left:0;
   }
 
   .topbar {
-    height: 62px;
-    padding: 0 15px;
-    gap: 10px;
+    height:62px;
+    padding:0 15px;
+    gap:10px;
   }
 
   .menu-toggle {
-    display: block;
-    flex-shrink: 0;
+    display:block;
+    flex-shrink:0;
   }
 
   .top-right {
-    gap: 8px;
+    gap:8px;
   }
 
   .language {
-    padding: 8px 9px;
-    font-size: 11px;
+    padding:8px 9px;
+    font-size:11px;
   }
 
   .breadcrumb {
-    font-size: 12px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    font-size:12px;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
   }
 
   .content {
-    padding: 25px 16px 50px;
+    padding:25px 16px 50px;
   }
 
   .hero {
-    padding: 28px 22px;
-    border-radius: 14px;
+    padding:28px 22px;
+    border-radius:14px;
   }
 
   .hero::after {
-    right: 5px;
-    top: 25px;
-    font-size: 150px;
+    right:5px;
+    top:25px;
+    font-size:150px;
   }
 
   .hero p {
-    font-size: 13px;
+    font-size:13px;
   }
 
   .card-grid {
-    grid-template-columns: minmax(0,1fr);
-    gap: 12px;
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
   }
 
   .card {
-    padding: 19px;
+    padding:19px;
   }
 
   .section-heading {
-    margin-top: 28px;
+    margin-top:28px;
   }
 
   .search-box {
-    gap: 7px;
+    gap:7px;
   }
 
   .search-box input {
-    padding: 13px 10px;
-    font-size: 13px;
+    padding:13px 10px;
+    font-size:13px;
   }
 
   .search-box button {
-    padding: 0 15px;
-    font-size: 12px;
+    padding:0 15px;
+    font-size:12px;
+  }
+
+  .news-card {
+    padding:20px;
+  }
+
+  .news-card h2 {
+    font-size:18px;
+  }
+
+  .map-code-value {
+    font-size:16px;
   }
 }
 
-@media (max-width: 380px) {
+@media(max-width:380px) {
   .topbar {
-    padding: 0 10px;
+    padding:0 10px;
   }
 
   .content {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-left:12px;
+    padding-right:12px;
   }
 
   .hero {
-    padding: 24px 17px;
+    padding:24px 17px;
   }
 
   .page-title {
-    font-size: 28px;
+    font-size:28px;
   }
 }
 </style>
@@ -588,6 +698,9 @@ button {
     <button data-page="ranking" onclick="showPage('ranking')">
       <span class="nav-icon">♛</span><span data-i18n="ranking">RANKING</span>
     </button>
+    <button data-page="tutorial" onclick="showPage('tutorial')">
+      <span class="nav-icon">▹</span><span data-i18n="tutorial">TUTORIAL</span>
+    </button>
     <button data-page="news" onclick="showPage('news')">
       <span class="nav-icon">▤</span><span data-i18n="news">NEWS</span>
     </button>
@@ -598,323 +711,452 @@ button {
 
   <div class="sidebar-bottom">
     <div>YOCA INFORMATION CENTER</div>
-    <div>Unofficial Fan Information Site</div>
+    <div>Join The Brainrot</div>
   </div>
 </aside>
 
 <main class="main">
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:12px;min-width:0">
-      <button class="menu-toggle" onclick="toggleMenu()" aria-label="メニューを開く">☰</button>
-      <div class="breadcrumb" id="breadcrumb">Yoca Information Center / <span>HOME</span></div>
+
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px;min-width:0">
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="メニューを開く">☰</button>
+    <div class="breadcrumb" id="breadcrumb">
+      Yoca Information Center / <span>HOME</span>
+    </div>
+  </div>
+
+  <div class="top-right">
+    <select class="language" id="language" onchange="changeLanguage(this.value)" aria-label="Language">
+      <option value="ja">日本語</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+  <div class="hero">
+    <div class="hero-tag" data-i18n="heroTag">GAME INFORMATION WEBSITE</div>
+
+    <h1>Yoca <span>Information</span><br>Center</h1>
+
+    <p data-i18n="heroText">
+      Join The Brainrot の情報をまとめたファンサイトです。
+      キャラクター情報、ランキング、遊び方、最新ニュースなどを掲載しています。
+      今後も新しい情報を随時更新していきます。
+    </p>
+
+    <div class="status">
+      <span class="status-dot"></span>
+      <span data-i18n="gameStatus">GAME RELEASED</span>
+    </div>
+  </div>
+
+  <div class="section-heading" data-i18n="channelsTitle">CHANNELS</div>
+
+  <div class="card-grid">
+
+    <div class="card">
+      <div class="card-icon">♟</div>
+      <h3 data-i18n="characterTitle">CHARACTER</h3>
+      <p data-i18n="characterDesc">登場するキャラクターの情報や特徴を確認できます。</p>
+      <button class="card-link" onclick="showPage('character')" data-i18n="view">VIEW CHANNEL →</button>
     </div>
 
-    <div class="top-right">
-      <select class="language" id="language" onchange="changeLanguage(this.value)" aria-label="Language">
-        <option value="ja">日本語</option>
-        <option value="en">English</option>
-      </select>
+    <div class="card">
+      <div class="card-icon">♛</div>
+      <h3 data-i18n="rankingTitle">RANKING</h3>
+      <p data-i18n="rankingDesc">キャラクターの強さや金稼ぎ額などを比較できます。</p>
+      <button class="card-link" onclick="showPage('ranking')" data-i18n="view">VIEW CHANNEL →</button>
     </div>
-  </header>
 
-  <div class="content">
+    <div class="card">
+      <div class="card-icon">▹</div>
+      <h3 data-i18n="tutorialTitle">TUTORIAL</h3>
+      <p data-i18n="tutorialDesc">ゲームの基本的な遊び方を確認できます。</p>
+      <button class="card-link" onclick="showPage('tutorial')" data-i18n="view">VIEW CHANNEL →</button>
+    </div>
 
-    <!-- HOME -->
-    <section class="page active" id="home">
-      <div class="hero">
-        <div class="hero-tag" data-i18n="heroTag">FAN INFORMATION WEBSITE</div>
-        <h1>Yoca <span>Information</span><br>Center</h1>
-        <p data-i18n="heroText">
-          Join the brainrot に関する情報をまとめたファンサイトです。
-          キャラクター情報やランキング、最新ニュースなどを掲載していく予定です。
-        </p>
-      </div>
+    <div class="card">
+      <div class="card-icon">▤</div>
+      <h3 data-i18n="newsTitle">NEWS</h3>
+      <p data-i18n="newsDesc">ゲームに関するお知らせや最新情報を掲載します。</p>
+      <button class="card-link" onclick="showPage('news')" data-i18n="view">VIEW CHANNEL →</button>
+    </div>
 
-      <div class="section-heading" data-i18n="channelsTitle">CHANNELS</div>
-
-      <div class="card-grid">
-        <div class="card">
-          <div class="card-icon">♟</div>
-          <h3 data-i18n="characterTitle">CHARACTER</h3>
-          <p data-i18n="characterDesc">登場するキャラクターの情報や特徴を確認できます。</p>
-          <button class="card-link" onclick="showPage('character')" data-i18n="view">VIEW CHANNEL →</button>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">♛</div>
-          <h3 data-i18n="rankingTitle">RANKING</h3>
-          <p data-i18n="rankingDesc">キャラクターの強さや金稼ぎ額などを比較できます。</p>
-          <button class="card-link" onclick="showPage('ranking')" data-i18n="view">VIEW CHANNEL →</button>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">▤</div>
-          <h3 data-i18n="newsTitle">NEWS</h3>
-          <p data-i18n="newsDesc">ゲームに関するお知らせや開発情報を掲載します。</p>
-          <button class="card-link" onclick="showPage('news')" data-i18n="view">VIEW CHANNEL →</button>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⌕</div>
-          <h3 data-i18n="searchTitle">SEARCH</h3>
-          <p data-i18n="searchDesc">サイト内の情報をキーワードで検索できます。</p>
-          <button class="card-link" onclick="showPage('search')" data-i18n="view">VIEW CHANNEL →</button>
-        </div>
-      </div>
-
-      <div class="notice" data-i18n="homeNotice">
-        現在ゲームは未リリースのため、掲載できる情報には限りがあります。
-        情報が確認でき次第、順次更新していきます。
-      </div>
-
-      <div class="credit">
-        <div data-i18n="credits">CREDITS</div>
-        <div>サイト制作【Yoca】</div>
-        <div>マップ製作【しれぼく&へむちゃんねる】様</div>
-      </div>
-    </section>
-
-    <!-- CHARACTER -->
-    <section class="page" id="character">
-      <div class="eyebrow">CHANNEL 01</div>
-      <h1 class="page-title" data-i18n="characterTitle">CHARACTER</h1>
-      <p class="page-description" data-i18n="characterIntro">
-        Join the brainrot に登場するキャラクターの情報をまとめるチャンネルです。
-      </p>
-
-      <div class="section-heading" data-i18n="characterContents">掲載予定の内容</div>
-      <div class="info-list">
-        <div class="info-item">
-          <h3 data-i18n="charInfo1">キャラクター一覧</h3>
-          <p data-i18n="charInfo1Desc">ゲームに登場するキャラクターを一覧で確認できます。</p>
-        </div>
-        <div class="info-item">
-          <h3 data-i18n="charInfo2">キャラクター詳細</h3>
-          <p data-i18n="charInfo2Desc">特徴、性能、入手方法などの情報を掲載する予定です。</p>
-        </div>
-        <div class="info-item">
-          <h3 data-i18n="charInfo3">レアリティ</h3>
-          <p data-i18n="charInfo3Desc">キャラクターのレアリティ別に情報を整理します。</p>
-        </div>
-      </div>
-
-      <div class="notice" data-i18n="comingSoon">ゲームの情報が確認でき次第、内容を追加します。</div>
-    </section>
-
-    <!-- RANKING -->
-    <section class="page" id="ranking">
-      <div class="eyebrow">CHANNEL 02</div>
-      <h1 class="page-title" data-i18n="rankingTitle">RANKING</h1>
-      <p class="page-description" data-i18n="rankingIntro">
-        キャラクターの性能をさまざまな観点から比較するランキングチャンネルです。
-      </p>
-
-      <div class="section-heading" data-i18n="rankingContents">ランキングの種類</div>
-      <div class="info-list">
-        <div class="info-item">
-          <h3 data-i18n="rank1">キャラクターの強さランキング</h3>
-          <p data-i18n="rank1Desc">キャラクターの戦闘能力や総合的な強さを比較します。</p>
-        </div>
-        <div class="info-item">
-          <h3 data-i18n="rank2">金稼ぎ額ランキング</h3>
-          <p data-i18n="rank2Desc">キャラクターが生み出す金額を比較します。</p>
-        </div>
-        <div class="info-item">
-          <h3 data-i18n="rank3">その他の性能ランキング</h3>
-          <p data-i18n="rank3Desc">ゲーム内の性能に応じたさまざまなランキングを掲載します。</p>
-        </div>
-      </div>
-
-      <div class="notice" data-i18n="rankingNotice">
-        ※ここで扱うランキングはプレイヤーの順位ではなく、キャラクター同士の比較です。
-      </div>
-    </section>
-
-    <!-- NEWS -->
-    <section class="page" id="news">
-      <div class="eyebrow">CHANNEL 03</div>
-      <h1 class="page-title" data-i18n="newsTitle">NEWS</h1>
-      <p class="page-description" data-i18n="newsIntro">
-        Join the brainrot に関するお知らせや最新情報を掲載するチャンネルです。
-      </p>
-
-      <div class="section-heading" data-i18n="newsContents">掲載予定の内容</div>
-      <div class="info-list">
-        <div class="info-item">
-          <h3 data-i18n="news1">公式からのお知らせ</h3>
-          <p data-i18n="news1Desc">ゲームに関する公式発表や重要なお知らせを掲載します。</p>
-        </div>
-        <div class="info-item">
-          <h3 data-i18n="news2">アップデート情報</h3>
-          <p data-i18n="news2Desc">新しい機能や変更点などをまとめます。</p>
-        </div>
-        <div class="info-item">
-          <h3 data-i18n="news3">開発状況</h3>
-          <p data-i18n="news3Desc">確認できた開発情報を掲載します。</p>
-        </div>
-      </div>
-
-      <div class="notice" data-i18n="newsNotice">
-        現在掲載できる情報はありません。情報が確認でき次第更新します。
-      </div>
-    </section>
-
-    <!-- SEARCH -->
-    <section class="page" id="search">
-      <div class="eyebrow">CHANNEL 04</div>
-      <h1 class="page-title" data-i18n="searchTitle">SEARCH</h1>
-      <p class="page-description" data-i18n="searchIntro">
-        キーワードを入力して、このサイト内のチャンネルや情報を検索できます。
-      </p>
-
-      <div class="search-box">
-        <input id="searchInput" type="search" placeholder="キーワードを入力..." data-i18n-placeholder="searchPlaceholder" onkeydown="if(event.key==='Enter')searchSite()">
-        <button onclick="searchSite()" data-i18n="searchButton">検索</button>
-      </div>
-
-      <div class="search-results" id="searchResults"></div>
-    </section>
+    <div class="card">
+      <div class="card-icon">⌕</div>
+      <h3 data-i18n="searchTitle">SEARCH</h3>
+      <p data-i18n="searchDesc">サイト内の情報をキーワードで検索できます。</p>
+      <button class="card-link" onclick="showPage('search')" data-i18n="view">VIEW CHANNEL →</button>
+    </div>
 
   </div>
+
+  <div class="notice" data-i18n="homeNotice">
+    このサイトでは、Join The Brainrot に関する情報を随時公開・更新していきます。
+    新しい情報を確認したら、各チャンネルに追加していきます。
+  </div>
+
+  <div class="credit">
+    <div data-i18n="credits">CREDITS</div>
+    <div>サイト制作【Yoca】</div>
+    <div>マップ製作【しれぼく&へむちゃんねる】様</div>
+  </div>
+
+</section>
+
+<!-- CHARACTER -->
+<section class="page" id="character">
+
+  <div class="eyebrow">CHANNEL 01</div>
+  <h1 class="page-title" data-i18n="characterTitle">CHARACTER</h1>
+
+  <p class="page-description" data-i18n="characterIntro">
+    Join The Brainrot に登場するキャラクターの情報をまとめるチャンネルです。
+    新しい情報を随時追加していきます。
+  </p>
+
+  <div class="section-heading" data-i18n="characterContents">CHARACTER INFORMATION</div>
+
+  <div class="info-list">
+    <div class="info-item">
+      <h3 data-i18n="charInfo1">キャラクター一覧</h3>
+      <p data-i18n="charInfo1Desc">ゲームに登場するキャラクターを一覧で確認できます。</p>
+    </div>
+
+    <div class="info-item">
+      <h3 data-i18n="charInfo2">キャラクター詳細</h3>
+      <p data-i18n="charInfo2Desc">特徴、性能、入手方法などの情報を掲載します。</p>
+    </div>
+
+    <div class="info-item">
+      <h3 data-i18n="charInfo3">レアリティ</h3>
+      <p data-i18n="charInfo3Desc">キャラクターのレアリティ別に情報を整理します。</p>
+    </div>
+  </div>
+
+  <div class="notice" data-i18n="characterNotice">
+    キャラクター情報は確認でき次第、随時追加していきます。
+  </div>
+
+</section>
+
+<!-- RANKING -->
+<section class="page" id="ranking">
+
+  <div class="eyebrow">CHANNEL 02</div>
+  <h1 class="page-title" data-i18n="rankingTitle">RANKING</h1>
+
+  <p class="page-description" data-i18n="rankingIntro">
+    キャラクターの性能をさまざまな観点から比較するランキングチャンネルです。
+  </p>
+
+  <div class="section-heading" data-i18n="rankingContents">RANKING CATEGORIES</div>
+
+  <div class="info-list">
+    <div class="info-item">
+      <h3 data-i18n="rank1">キャラクターの強さランキング</h3>
+      <p data-i18n="rank1Desc">キャラクターの戦闘能力や総合的な強さを比較します。</p>
+    </div>
+
+    <div class="info-item">
+      <h3 data-i18n="rank2">金稼ぎ額ランキング</h3>
+      <p data-i18n="rank2Desc">キャラクターが生み出す金額を比較します。</p>
+    </div>
+
+    <div class="info-item">
+      <h3 data-i18n="rank3">その他の性能ランキング</h3>
+      <p data-i18n="rank3Desc">ゲーム内の性能に応じたさまざまなランキングを掲載します。</p>
+    </div>
+  </div>
+
+  <div class="notice" data-i18n="rankingNotice">
+    ※ここで扱うランキングはプレイヤーの順位ではなく、キャラクター同士の比較です。
+    ランキングは情報が確認でき次第更新します。
+  </div>
+
+</section>
+
+<!-- TUTORIAL -->
+<section class="page" id="tutorial">
+
+  <div class="eyebrow">CHANNEL 03</div>
+  <h1 class="page-title" data-i18n="tutorialTitle">TUTORIAL</h1>
+
+  <p class="page-description" data-i18n="tutorialIntro">
+    Join The Brainrot の基本的な遊び方を紹介します。
+    初めてプレイする方は、まずこちらを確認してください。
+  </p>
+
+  <div class="section-heading" data-i18n="tutorialSteps">BASIC GAMEPLAY</div>
+
+  <div class="info-list">
+
+    <div class="info-item">
+      <div class="step-number">1</div>
+      <h3 data-i18n="step1Title">自分の戦力に見合ったボスを選び戦う。</h3>
+      <p data-i18n="step1Desc">
+        自分の戦力を確認し、勝利できそうなボスを選んで戦いましょう。
+      </p>
+    </div>
+
+    <div class="info-item">
+      <div class="step-number">2</div>
+      <h3 data-i18n="step2Title">戦いに勝利したら、基地に卵を置いてふ化させる。</h3>
+      <p data-i18n="step2Desc">
+        ボスとの戦いに勝利したら、手に入れた卵を基地に置いてふ化させましょう。
+      </p>
+    </div>
+
+    <div class="info-item">
+      <div class="step-number">3</div>
+      <h3 data-i18n="step3Title">基地に置く、またはチームに入れる。</h3>
+      <p data-i18n="step3Desc">
+        ふ化したキャラクターは基地に置いたり、自分のチームに入れたりできます。
+      </p>
+    </div>
+
+  </div>
+
+  <div class="notice" data-i18n="tutorialNotice">
+    ここでは基本的な遊び方を紹介しています。詳しい情報は今後追加していきます。
+  </div>
+
+</section>
+
+<!-- NEWS -->
+<section class="page" id="news">
+
+  <div class="eyebrow">CHANNEL 04</div>
+  <h1 class="page-title" data-i18n="newsTitle">NEWS</h1>
+
+  <p class="page-description" data-i18n="newsIntro">
+    Join The Brainrot に関するお知らせや最新情報を掲載します。
+    新しい情報を随時更新していきます。
+  </p>
+
+  <div class="news-card">
+
+    <div class="news-date" data-i18n="releaseDate">GAME RELEASE</div>
+
+    <h2 data-i18n="releaseTitle">
+      🥚 Join The Brainrot ついに公開！
+    </h2>
+
+    <p data-i18n="releaseMessage">
+      🥚 お待たせしました！ ついに『Join The Brainrot』が公開されました🎉
+      みなさんガシガシ遊んでね⚔️ 🐲🥚
+    </p>
+
+    <div class="map-code">
+      <div>
+        <div class="map-code-label" data-i18n="mapCodeLabel">MAP CODE</div>
+        <div class="map-code-value">2548-8124-5378</div>
+      </div>
+
+      <button class="copy-button" onclick="copyMapCode()" data-i18n="copyCode">
+        コードをコピー
+      </button>
+    </div>
+
+  </div>
+
+  <div class="notice" data-i18n="newsNotice">
+    今後のお知らせやアップデート情報も、このチャンネルで随時公開していきます。
+  </div>
+
+</section>
+
+<!-- SEARCH -->
+<section class="page" id="search">
+
+  <div class="eyebrow">CHANNEL 05</div>
+  <h1 class="page-title" data-i18n="searchTitle">SEARCH</h1>
+
+  <p class="page-description" data-i18n="searchIntro">
+    キーワードを入力して、このサイト内のチャンネルや情報を検索できます。
+  </p>
+
+  <div class="search-box">
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="キーワードを入力..."
+      data-i18n-placeholder="searchPlaceholder"
+      onkeydown="if(event.key==='Enter')searchSite()"
+    >
+    <button onclick="searchSite()" data-i18n="searchButton">検索</button>
+  </div>
+
+  <div class="search-results" id="searchResults"></div>
+
+</section>
+
+</div>
 </main>
 
 <script>
 const translations = {
-  ja: {
-    navigation:"NAVIGATION",
-    home:"HOME",
-    character:"CHARACTER",
-    ranking:"RANKING",
-    news:"NEWS",
-    search:"SEARCH",
-    heroTag:"FAN INFORMATION WEBSITE",
-    heroText:"Join the brainrot に関する情報をまとめたファンサイトです。キャラクター情報やランキング、最新ニュースなどを掲載していく予定です。",
-    channelsTitle:"CHANNELS",
-    characterTitle:"CHARACTER",
-    characterDesc:"登場するキャラクターの情報や特徴を確認できます。",
-    rankingTitle:"RANKING",
-    rankingDesc:"キャラクターの強さや金稼ぎ額などを比較できます。",
-    newsTitle:"NEWS",
-    newsDesc:"ゲームに関するお知らせや開発情報を掲載します。",
-    searchTitle:"SEARCH",
-    searchDesc:"サイト内の情報をキーワードで検索できます。",
-    view:"VIEW CHANNEL →",
-    homeNotice:"現在ゲームは未リリースのため、掲載できる情報には限りがあります。情報が確認でき次第、順次更新していきます。",
-    credits:"CREDITS",
-    characterIntro:"Join the brainrot に登場するキャラクターの情報をまとめるチャンネルです。",
-    characterContents:"掲載予定の内容",
-    charInfo1:"キャラクター一覧",
-    charInfo1Desc:"ゲームに登場するキャラクターを一覧で確認できます。",
-    charInfo2:"キャラクター詳細",
-    charInfo2Desc:"特徴、性能、入手方法などの情報を掲載する予定です。",
-    charInfo3:"レアリティ",
-    charInfo3Desc:"キャラクターのレアリティ別に情報を整理します。",
-    comingSoon:"ゲームの情報が確認でき次第、内容を追加します。",
-    rankingIntro:"キャラクターの性能をさまざまな観点から比較するランキングチャンネルです。",
-    rankingContents:"ランキングの種類",
-    rank1:"キャラクターの強さランキング",
-    rank1Desc:"キャラクターの戦闘能力や総合的な強さを比較します。",
-    rank2:"金稼ぎ額ランキング",
-    rank2Desc:"キャラクターが生み出す金額を比較します。",
-    rank3:"その他の性能ランキング",
-    rank3Desc:"ゲーム内の性能に応じたさまざまなランキングを掲載します。",
-    rankingNotice:"※ここで扱うランキングはプレイヤーの順位ではなく、キャラクター同士の比較です。",
-    newsIntro:"Join the brainrot に関するお知らせや最新情報を掲載するチャンネルです。",
-    newsContents:"掲載予定の内容",
-    news1:"公式からのお知らせ",
-    news1Desc:"ゲームに関する公式発表や重要なお知らせを掲載します。",
-    news2:"アップデート情報",
-    news2Desc:"新しい機能や変更点などをまとめます。",
-    news3:"開発状況",
-    news3Desc:"確認できた開発情報を掲載します。",
-    newsNotice:"現在掲載できる情報はありません。情報が確認でき次第更新します。",
-    searchIntro:"キーワードを入力して、このサイト内のチャンネルや情報を検索できます。",
-    searchPlaceholder:"キーワードを入力...",
-    searchButton:"検索",
-    noResults:"該当する情報が見つかりませんでした。",
-    enterKeyword:"検索するキーワードを入力してください。",
-    searchHint:"検索結果",
-    homeResult:"HOME",
-    characterResult:"CHARACTER",
-    rankingResult:"RANKING",
-    newsResult:"NEWS",
-    searchResult:"SEARCH",
-    resultHome:"サイト全体の案内や各チャンネルの説明",
-    resultCharacter:"キャラクター一覧・詳細・レアリティ",
-    resultRanking:"キャラクターの強さ・金稼ぎ額・性能比較",
-    resultNews:"公式のお知らせ・アップデート・開発状況",
-    resultSearch:"サイト内の情報をキーワードで検索"
-  },
-  en: {
-    navigation:"NAVIGATION",
-    home:"HOME",
-    character:"CHARACTER",
-    ranking:"RANKING",
-    news:"NEWS",
-    search:"SEARCH",
-    heroTag:"FAN INFORMATION WEBSITE",
-    heroText:"A fan information website collecting information about Join the brainrot. Character details, rankings, and news will be added here.",
-    channelsTitle:"CHANNELS",
-    characterTitle:"CHARACTER",
-    characterDesc:"Explore information and details about characters appearing in the game.",
-    rankingTitle:"RANKING",
-    rankingDesc:"Compare character strength, money generation, and other performance.",
-    newsTitle:"NEWS",
-    newsDesc:"Find announcements and development updates about the game.",
-    searchTitle:"SEARCH",
-    searchDesc:"Search information on this website using keywords.",
-    view:"VIEW CHANNEL →",
-    homeNotice:"The game has not been released yet, so available information is limited. This website will be updated as information becomes available.",
-    credits:"CREDITS",
-    characterIntro:"This channel collects information about characters appearing in Join the brainrot.",
-    characterContents:"CONTENTS",
-    charInfo1:"Character List",
-    charInfo1Desc:"Browse a list of characters appearing in the game.",
-    charInfo2:"Character Details",
-    charInfo2Desc:"Information about traits, performance, and how to obtain characters.",
-    charInfo3:"Rarities",
-    charInfo3Desc:"Character information organized by rarity.",
-    comingSoon:"More information will be added when it becomes available.",
-    rankingIntro:"A ranking channel comparing character performance from different perspectives.",
-    rankingContents:"RANKING CATEGORIES",
-    rank1:"Character Strength Ranking",
-    rank1Desc:"Compare combat abilities and overall character strength.",
-    rank2:"Money Generation Ranking",
-    rank2Desc:"Compare how much money each character generates.",
-    rank3:"Other Performance Rankings",
-    rank3Desc:"Various rankings based on in-game character performance.",
-    rankingNotice:"These rankings compare characters, not players.",
-    newsIntro:"This channel features announcements and the latest information about Join the brainrot.",
-    newsContents:"CONTENTS",
-    news1:"Official Announcements",
-    news1Desc:"Official announcements and important game information.",
-    news2:"Update Information",
-    news2Desc:"Summaries of new features and changes.",
-    news3:"Development Status",
-    news3Desc:"Confirmed information about the game's development.",
-    newsNotice:"There is no information available yet. This section will be updated when details are confirmed.",
-    searchIntro:"Enter a keyword to search channels and information on this website.",
-    searchPlaceholder:"Enter a keyword...",
-    searchButton:"Search",
-    noResults:"No matching information was found.",
-    enterKeyword:"Please enter a keyword.",
-    searchHint:"Search Results",
-    homeResult:"HOME",
-    characterResult:"CHARACTER",
-    rankingResult:"RANKING",
-    newsResult:"NEWS",
-    searchResult:"SEARCH",
-    resultHome:"Website overview and channel descriptions",
-    resultCharacter:"Character list, details, and rarities",
-    resultRanking:"Character strength, money generation, and performance comparisons",
-    resultNews:"Official announcements, updates, and development status",
-    resultSearch:"Search website information using keywords"
-  }
+ja: {
+  navigation:"NAVIGATION",
+  home:"HOME",
+  character:"CHARACTER",
+  ranking:"RANKING",
+  tutorial:"TUTORIAL",
+  news:"NEWS",
+  search:"SEARCH",
+
+  heroTag:"GAME INFORMATION WEBSITE",
+  heroText:"Join The Brainrot の情報をまとめたファンサイトです。キャラクター情報、ランキング、遊び方、最新ニュースなどを掲載しています。今後も新しい情報を随時更新していきます。",
+  gameStatus:"GAME RELEASED",
+  channelsTitle:"CHANNELS",
+
+  characterTitle:"CHARACTER",
+  characterDesc:"登場するキャラクターの情報や特徴を確認できます。",
+  rankingTitle:"RANKING",
+  rankingDesc:"キャラクターの強さや金稼ぎ額などを比較できます。",
+  tutorialTitle:"TUTORIAL",
+  tutorialDesc:"ゲームの基本的な遊び方を確認できます。",
+  newsTitle:"NEWS",
+  newsDesc:"ゲームに関するお知らせや最新情報を掲載します。",
+  searchTitle:"SEARCH",
+  searchDesc:"サイト内の情報をキーワードで検索できます。",
+  view:"VIEW CHANNEL →",
+
+  homeNotice:"このサイトでは、Join The Brainrot に関する情報を随時公開・更新していきます。新しい情報を確認したら、各チャンネルに追加していきます。",
+  credits:"CREDITS",
+
+  characterIntro:"Join The Brainrot に登場するキャラクターの情報をまとめるチャンネルです。新しい情報を随時追加していきます。",
+  characterContents:"CHARACTER INFORMATION",
+  charInfo1:"キャラクター一覧",
+  charInfo1Desc:"ゲームに登場するキャラクターを一覧で確認できます。",
+  charInfo2:"キャラクター詳細",
+  charInfo2Desc:"特徴、性能、入手方法などの情報を掲載します。",
+  charInfo3:"レアリティ",
+  charInfo3Desc:"キャラクターのレアリティ別に情報を整理します。",
+  characterNotice:"キャラクター情報は確認でき次第、随時追加していきます。",
+
+  rankingIntro:"キャラクターの性能をさまざまな観点から比較するランキングチャンネルです。",
+  rankingContents:"RANKING CATEGORIES",
+  rank1:"キャラクターの強さランキング",
+  rank1Desc:"キャラクターの戦闘能力や総合的な強さを比較します。",
+  rank2:"金稼ぎ額ランキング",
+  rank2Desc:"キャラクターが生み出す金額を比較します。",
+  rank3:"その他の性能ランキング",
+  rank3Desc:"ゲーム内の性能に応じたさまざまなランキングを掲載します。",
+  rankingNotice:"※ここで扱うランキングはプレイヤーの順位ではなく、キャラクター同士の比較です。ランキングは情報が確認でき次第更新します。",
+
+  tutorialIntro:"Join The Brainrot の基本的な遊び方を紹介します。初めてプレイする方は、まずこちらを確認してください。",
+  tutorialSteps:"BASIC GAMEPLAY",
+  step1Title:"自分の戦力に見合ったボスを選び戦う。",
+  step1Desc:"自分の戦力を確認し、勝利できそうなボスを選んで戦いましょう。",
+  step2Title:"戦いに勝利したら、基地に卵を置いてふ化させる。",
+  step2Desc:"ボスとの戦いに勝利したら、手に入れた卵を基地に置いてふ化させましょう。",
+  step3Title:"基地に置く、またはチームに入れる。",
+  step3Desc:"ふ化したキャラクターは基地に置いたり、自分のチームに入れたりできます。",
+  tutorialNotice:"ここでは基本的な遊び方を紹介しています。詳しい情報は今後追加していきます。",
+
+  newsIntro:"Join The Brainrot に関するお知らせや最新情報を掲載します。新しい情報を随時更新していきます。",
+  releaseDate:"GAME RELEASE",
+  releaseTitle:"🥚 Join The Brainrot ついに公開！",
+  releaseMessage:"🥚 お待たせしました！ ついに『Join The Brainrot』が公開されました🎉 みなさんガシガシ遊んでね⚔️ 🐲🥚",
+  mapCodeLabel:"MAP CODE",
+  copyCode:"コードをコピー",
+  copied:"コピーしました！",
+  newsNotice:"今後のお知らせやアップデート情報も、このチャンネルで随時公開していきます。",
+
+  searchIntro:"キーワードを入力して、このサイト内のチャンネルや情報を検索できます。",
+  searchPlaceholder:"キーワードを入力...",
+  searchButton:"検索",
+  noResults:"該当する情報が見つかりませんでした。",
+  enterKeyword:"検索するキーワードを入力してください。"
+},
+
+en: {
+  navigation:"NAVIGATION",
+  home:"HOME",
+  character:"CHARACTER",
+  ranking:"RANKING",
+  tutorial:"TUTORIAL",
+  news:"NEWS",
+  search:"SEARCH",
+
+  heroTag:"GAME INFORMATION WEBSITE",
+  heroText:"A fan information website for Join The Brainrot. Find character information, rankings, tutorials, and the latest news. New information will be added regularly.",
+  gameStatus:"GAME RELEASED",
+  channelsTitle:"CHANNELS",
+
+  characterTitle:"CHARACTER",
+  characterDesc:"Explore information and details about characters appearing in the game.",
+  rankingTitle:"RANKING",
+  rankingDesc:"Compare character strength, money generation, and other performance.",
+  tutorialTitle:"TUTORIAL",
+  tutorialDesc:"Learn the basic gameplay.",
+  newsTitle:"NEWS",
+  newsDesc:"Find announcements and the latest game information.",
+  searchTitle:"SEARCH",
+  searchDesc:"Search information on this website using keywords.",
+  view:"VIEW CHANNEL →",
+
+  homeNotice:"This website will regularly publish and update information about Join The Brainrot. New information will be added to the relevant channels.",
+  credits:"CREDITS",
+
+  characterIntro:"This channel collects information about characters appearing in Join The Brainrot. New information will be added regularly.",
+  characterContents:"CHARACTER INFORMATION",
+  charInfo1:"Character List",
+  charInfo1Desc:"Browse a list of characters appearing in the game.",
+  charInfo2:"Character Details",
+  charInfo2Desc:"Information about traits, performance, and how to obtain characters.",
+  charInfo3:"Rarities",
+  charInfo3Desc:"Character information organized by rarity.",
+  characterNotice:"Character information will be added as details become available.",
+
+  rankingIntro:"A ranking channel comparing character performance from different perspectives.",
+  rankingContents:"RANKING CATEGORIES",
+  rank1:"Character Strength Ranking",
+  rank1Desc:"Compare combat abilities and overall character strength.",
+  rank2:"Money Generation Ranking",
+  rank2Desc:"Compare how much money each character generates.",
+  rank3:"Other Performance Rankings",
+  rank3Desc:"Various rankings based on in-game character performance.",
+  rankingNotice:"These rankings compare characters, not players. Rankings will be updated as information becomes available.",
+
+  tutorialIntro:"Learn the basic gameplay of Join The Brainrot. If you are new to the game, start here.",
+  tutorialSteps:"BASIC GAMEPLAY",
+  step1Title:"Choose a boss that matches your strength and fight it.",
+  step1Desc:"Check your strength and choose a boss you think you can defeat.",
+  step2Title:"After winning the battle, place the egg at your base and hatch it.",
+  step2Desc:"After defeating a boss, place the egg you obtained at your base and hatch it.",
+  step3Title:"Place it at your base or add it to your team.",
+  step3Desc:"You can place hatched characters at your base or add them to your team.",
+  tutorialNotice:"This section covers the basic gameplay. More detailed information will be added later.",
+
+  newsIntro:"Announcements and the latest information about Join The Brainrot. New information will be added regularly.",
+  releaseDate:"GAME RELEASE",
+  releaseTitle:"🥚 Join The Brainrot is finally released!",
+  releaseMessage:"🥚 Thank you for waiting! Join The Brainrot is finally here! 🎉 Have fun playing! ⚔️ 🐲🥚",
+  mapCodeLabel:"MAP CODE",
+  copyCode:"Copy code",
+  copied:"Copied!",
+  newsNotice:"Future announcements and update information will also be published in this channel.",
+
+  searchIntro:"Enter a keyword to search channels and information on this website.",
+  searchPlaceholder:"Enter a keyword...",
+  searchButton:"Search",
+  noResults:"No matching information was found.",
+  enterKeyword:"Please enter a keyword."
+}
 };
 
-const pages = ["home","character","ranking","news","search"];
+const pages = ["home","character","ranking","tutorial","news","search"];
 let currentPage = "home";
 let currentLanguage = localStorage.getItem("yoca-language") || "ja";
+
+if (!translations[currentLanguage]) currentLanguage = "ja";
 
 function showPage(page) {
   if (!pages.includes(page)) return;
@@ -922,16 +1164,23 @@ function showPage(page) {
   currentPage = page;
 
   document.querySelectorAll(".page").forEach(el => {
-    el.classList.toggle("active", el.id === page);
+    el.classList.toggle("active",el.id === page);
   });
 
   document.querySelectorAll(".nav button").forEach(el => {
-    el.classList.toggle("active", el.dataset.page === page);
+    el.classList.toggle("active",el.dataset.page === page);
   });
 
   const pageName = translations[currentLanguage][page];
-  document.getElementById("breadcrumb").innerHTML =
-    "Yoca Information Center / <span>" + pageName + "</span>";
+
+  const breadcrumb = document.getElementById("breadcrumb");
+  breadcrumb.replaceChildren();
+
+  breadcrumb.append("Yoca Information Center / ");
+
+  const span = document.createElement("span");
+  span.textContent = pageName;
+  breadcrumb.appendChild(span);
 
   closeMenu();
   window.scrollTo({top:0,behavior:"smooth"});
@@ -951,7 +1200,7 @@ function changeLanguage(language) {
   if (!translations[language]) return;
 
   currentLanguage = language;
-  localStorage.setItem("yoca-language", language);
+  localStorage.setItem("yoca-language",language);
 
   document.documentElement.lang = language;
 
@@ -970,10 +1219,53 @@ function changeLanguage(language) {
   });
 
   document.getElementById("language").value = language;
+
   showPage(currentPage);
 
-  const input = document.getElementById("searchInput");
-  if (input.value.trim()) searchSite();
+  if (document.getElementById("searchInput").value.trim()) {
+    searchSite();
+  }
+}
+
+function copyMapCode() {
+  const code = "2548-8124-5378";
+  const button = document.querySelector(".copy-button");
+  const originalText = translations[currentLanguage].copyCode;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(code).then(() => {
+      button.textContent = translations[currentLanguage].copied;
+      setTimeout(() => {
+        button.textContent = translations[currentLanguage].copyCode;
+      },1800);
+    }).catch(() => {
+      fallbackCopy(code,button);
+    });
+  } else {
+    fallbackCopy(code,button);
+  }
+}
+
+function fallbackCopy(code,button) {
+  const area = document.createElement("textarea");
+  area.value = code;
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+
+  try {
+    document.execCommand("copy");
+    button.textContent = translations[currentLanguage].copied;
+  } catch (error) {
+    button.textContent = code;
+  }
+
+  area.remove();
+
+  setTimeout(() => {
+    button.textContent = translations[currentLanguage].copyCode;
+  },1800);
 }
 
 const searchData = [
@@ -1002,12 +1294,20 @@ const searchData = [
     words:"ランキング ranking 強さ strength 金稼ぎ お金 money 性能 performance"
   },
   {
+    page:"tutorial",
+    titleJa:"TUTORIAL",
+    titleEn:"TUTORIAL",
+    descJa:"ボスとの戦闘・卵のふ化・基地・チームの基本的な遊び方",
+    descEn:"Boss battles, egg hatching, bases, and teams",
+    words:"チュートリアル tutorial 遊び方 gameplay ボス boss 戦闘 fight 卵 egg ふ化 hatch 基地 base チーム team"
+  },
+  {
     page:"news",
     titleJa:"NEWS",
     titleEn:"NEWS",
-    descJa:"公式のお知らせ・アップデート・開発状況",
-    descEn:"Official announcements, updates, and development status",
-    words:"ニュース news お知らせ announcement アップデート update 開発 development"
+    descJa:"ゲーム公開のお知らせ・マップコード",
+    descEn:"Game release announcement and map code",
+    words:"ニュース news お知らせ announcement 公開 release マップ map コード code 2548 8124 5378"
   },
   {
     page:"search",
@@ -1022,12 +1322,11 @@ const searchData = [
 function searchSite() {
   const query = document.getElementById("searchInput").value.trim().toLowerCase();
   const results = document.getElementById("searchResults");
-  const t = translations[currentLanguage];
 
-  results.innerHTML = "";
+  results.replaceChildren();
 
   if (!query) {
-    results.textContent = t.enterKeyword;
+    results.textContent = translations[currentLanguage].enterKeyword;
     results.className = "search-results empty";
     return;
   }
@@ -1047,7 +1346,7 @@ function searchSite() {
   results.className = "search-results";
 
   if (matches.length === 0) {
-    results.textContent = t.noResults;
+    results.textContent = translations[currentLanguage].noResults;
     results.classList.add("empty");
     return;
   }
@@ -1063,10 +1362,10 @@ function searchSite() {
     desc.textContent = currentLanguage === "ja" ? item.descJa : item.descEn;
 
     const button = document.createElement("button");
-    button.textContent = t.view;
+    button.textContent = translations[currentLanguage].view;
     button.onclick = () => showPage(item.page);
 
-    box.append(title, desc, button);
+    box.append(title,desc,button);
     results.appendChild(box);
   });
 }
