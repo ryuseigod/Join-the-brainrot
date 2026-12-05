@@ -128,6 +128,31 @@ h3{font-size:15px;margin:0}
   .income{font-size:19px}
   .area-heading{margin-top:25px}
 }
+.event-details {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.event-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+}
+
+.event-detail-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.event-highlight {
+  color: #c4a5ff;
+  font-weight: bold;
+}
 </style>
 </head>
 <body>
@@ -389,9 +414,28 @@ const eventData = [
   {
     date:"2026-12-05",
     time:"18:30",
-    titleJa:"管理者イベント予定",
-    titleEn:"Admin Event",
-    textKey:"eventDescription"
+    titleJa:"管理者 ADMIN が島にやって来る…！！",
+    titleEn:"ADMIN is coming to the island...!!",
+    detailsJa:[
+      "🎁 管理者 ADMIN が島にやって来る！",
+      "💰 Cash ×2、Boss Luck ×2、Hatch Luck ×2、Power ×1.2 のボーナス！",
+      "⚔️ LV18〜21の高レベルボスが出現！",
+      "🐲 ボスが変異して強化！倒すと変異した卵を獲得！",
+      "⚡ 18:50頃、雷をまとったカッパのレイドボスが出現！",
+      "🥚 イベント終了時、全員に Admin Egg をプレゼント！",
+      "🔑 イベント中限定のシークレットコードが登場！",
+      "🎄 19:00からは別の新イベントがスタート！"
+    ],
+    detailsEn:[
+      "🎁 Admin ADMIN visits the island!",
+      "💰 Cash ×2, Boss Luck ×2, Hatch Luck ×2, Power ×1.2 bonuses!",
+      "⚔️ High-level LV18–21 bosses appear!",
+      "🐲 Bosses mutate and become stronger. Defeat them to get mutated eggs!",
+      "⚡ Around 18:50, a lightning-clad Kappa raid boss appears!",
+      "🥚 Everyone receives an Admin Egg at the end!",
+      "🔑 A secret code is available only during the event!",
+      "🎄 Another new event starts at 19:00!"
+    ]
   }
 ];
 
@@ -444,22 +488,38 @@ function renderNews(){
     const date=currentLanguage==="ja"
       ?"2026年12月5日（土）"
       :"December 5, 2026 (Saturday)";
+
+    const details=currentLanguage==="ja"
+      ?event.detailsJa
+      :event.detailsEn;
+
     return `<article class="news-card event">
       <div class="news-category">${t.eventSchedule}</div>
       <div class="news-date">${date}</div>
       <h2>${currentLanguage==="ja"?event.titleJa:event.titleEn}</h2>
-      <div class="event-time">18:30</div>
-      <p>${t[event.textKey]}</p>
+      <div class="event-time">${event.time}</div>
+      <div class="event-details">
+        ${details.map(detail=>`
+          <div class="event-detail-item">
+            <div>${detail}</div>
+          </div>
+        `).join("")}
+      </div>
     </article>`;
   }).join("");
 
   // ニュース履歴：日付が新しい順
   const sorted=[...newsHistoryData].sort((a,b)=>b.date.localeCompare(a.date));
+
   $("newsHistory").innerHTML=sorted.map(item=>{
     const date=currentLanguage==="ja"
-      ?item.date.replaceAll("-","年").replace(/年(\d{2})$/,"月$1日").replace("年","年").replace(/年(\d{2})月/,"年$1月")
+      ?item.date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,"$1年$2月$3日")
       :new Date(item.date+"T00:00:00").toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
-    const mapCode=item.mapCode?`<div class="map-code"><code>${item.mapCode}</code><button class="action-btn copy-map" data-code="${item.mapCode}">${t.copyCode}</button></div>`:"";
+
+    const mapCode=item.mapCode
+      ?`<div class="map-code"><code>${item.mapCode}</code><button class="action-btn copy-map" data-code="${item.mapCode}">${t.copyCode}</button></div>`
+      :"";
+
     return `<article class="news-card ${item.type||""}">
       <div class="news-category">${t[item.category]||item.category}</div>
       <div class="news-date">${date}</div>
