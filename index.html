@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -153,6 +152,11 @@ h3{font-size:15px;margin:0}
   color: #c4a5ff;
   font-weight: bold;
 }
+.tutorial-code-list{display:grid;gap:10px}
+.tutorial-code-item{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:15px}
+.tutorial-code-value{font-size:17px;font-weight:800;letter-spacing:1px;color:#d1baff}
+.tutorial-code-reward{font-size:13px;color:var(--green);font-weight:700}
+
 </style>
 </head>
 <body>
@@ -226,6 +230,19 @@ h3{font-size:15px;margin:0}
     <h1 data-i18n="tutorialTitle">TUTORIAL</h1>
     <p class="subtitle" data-i18n="tutorialIntro">ゲームの基本的な進め方を紹介します。</p>
 
+    <!-- CODE：TUTORIAL内の一番上に表示 -->
+    <div class="section-title"><h2 data-i18n="tutorialCodes">🎟️ CODE</h2></div>
+    <div class="tutorial-code-list">
+      <div class="tutorial-code-item">
+        <code class="tutorial-code-value">52817</code>
+        <span class="tutorial-code-reward" data-i18n="codeReward">キャッシュ25,000</span>
+      </div>
+      <div class="tutorial-code-item">
+        <code class="tutorial-code-value">903684</code>
+        <span class="tutorial-code-reward" data-i18n="codeReward">キャッシュ25,000</span>
+      </div>
+    </div>
+
     <div class="section-title"><h2 data-i18n="basicSteps">基本的な進め方</h2></div>
     <div class="card">
       <div class="tutorial-step">
@@ -260,15 +277,17 @@ h3{font-size:15px;margin:0}
         <li data-i18n="autoCaution2">選択したゾーンに敵がいなくなった場合は、自由に動くことができます。</li>
       </ul>
     </div>
+
+    <div class="section-title"><h2 data-i18n="tipsTitle">💡 コツ</h2></div>
+    <div class="tutorial-detail">
+      <p data-i18n="tipsText">管理者イベントでは、卵を開けた時のラックが上がります。なので一つの技として、管理者イベントまで卵をためておいて、一気に開けることにより、レアなキャラが出やすくなります。</p>
+    </div>
   </section>
 
   <!-- NEWS -->
   <section class="page" id="page-news">
     <h1 data-i18n="newsTitle">NEWS</h1>
     <p class="subtitle" data-i18n="newsIntro">ゲームに関するお知らせを掲載します。</p>
-
-    <div class="section-title"><h2 data-i18n="eventSchedule">📅 管理者イベント予定</h2></div>
-    <div class="news-list" id="eventNews"></div>
 
     <div class="section-title"><h2 data-i18n="newsHistory">NEWS HISTORY</h2></div>
     <div class="news-list" id="newsHistory"></div>
@@ -327,6 +346,9 @@ rankingTitle:"RANKING",rankingIntro:"登録済みキャラクターのLV1収入�
 incomeRanking:"💰 金稼ぎ額ランキング",rankingNote:"※登録されているキャラクターのみを表示しています。",
 tutorialTitle:"TUTORIAL",tutorialIntro:"ゲームの基本的な進め方を紹介します。",
 basicSteps:"基本的な進め方",
+tutorialCodes:"🎟️ CODE",codeReward:"キャッシュ25,000",
+tipsTitle:"💡 コツ",
+tipsText:"管理者イベントでは、卵を開けた時のラックが上がります。なので一つの技として、管理者イベントまで卵をためておいて、一気に開けることにより、レアなキャラが出やすくなります。",
 step1Title:"ボスと戦おう",step1Text:"自分の戦力に見合ったボスを選び、戦いましょう。",
 step2Title:"卵をふ化させよう",step2Text:"戦いに勝利したら、基地に卵を置いてふ化させましょう。",
 step3Title:"キャラクターを活用しよう",step3Text:"手に入れたキャラクターを基地に置くか、チームに入れましょう。",
@@ -340,9 +362,8 @@ caution:"【注意点】",
 autoCaution1:"オートバトル中は、選択したゾーンに敵がいる間は自分で動かすことができません。自分で動きたい場合は、オートバトルを解除してください。",
 autoCaution2:"選択したゾーンに敵がいなくなった場合は、自由に動くことができます。",
 newsTitle:"NEWS",newsIntro:"ゲームに関するお知らせを掲載します。",
-eventSchedule:"📅 管理者イベント予定",newsHistory:"NEWS HISTORY",
-eventDate:"2026年12月5日（土）18:30予定",
-eventDescription:"管理者イベントを開催予定です。開始時刻は18:30です。",
+adminEventCategory:"管理者イベント",adminEventTitle:"管理者イベント1回目の内容",
+newsHistory:"NEWS HISTORY",
 releaseCategory:"ゲーム公開",
 releaseTitle:"🥚 Join The Brainrot ついに公開！",
 releaseText:"🥚 お待たせしました！ ついに『Join The Brainrot』が公開されました🎉 みなさんガシガシ遊んでね⚔️ 🐲🥚",
@@ -369,6 +390,9 @@ rankingTitle:"RANKING",rankingIntro:"Rankings based on the registered characters
 incomeRanking:"💰 Income Ranking",rankingNote:"Only registered characters are displayed.",
 tutorialTitle:"TUTORIAL",tutorialIntro:"Learn the basic steps of the game.",
 basicSteps:"Basic Steps",
+tutorialCodes:"🎟️ CODES",codeReward:"25,000 Cash",
+tipsTitle:"💡 Tips",
+tipsText:"During Admin Events, your Luck when hatching eggs increases. One useful strategy is to save your eggs until an Admin Event and hatch them all at once, making rare characters more likely to appear.",
 step1Title:"Fight a boss",step1Text:"Choose a boss that matches your strength and fight it.",
 step2Title:"Hatch an egg",step2Text:"After winning a battle, place an egg at your base and hatch it.",
 step3Title:"Use your characters",step3Text:"Place obtained characters at your base or add them to your team.",
@@ -382,9 +406,8 @@ caution:"【Important Notes】",
 autoCaution1:"While enemies remain in the selected zone, you cannot move manually during Auto Battle. Turn off Auto Battle if you want to move yourself.",
 autoCaution2:"If there are no more enemies in the selected zone, you can move freely.",
 newsTitle:"NEWS",newsIntro:"Game announcements and updates.",
-eventSchedule:"📅 Admin Event Schedule",newsHistory:"NEWS HISTORY",
-eventDate:"December 5, 2026 (Sat), 18:30 JST",
-eventDescription:"An admin event is scheduled. The planned start time is 18:30 JST.",
+adminEventCategory:"Admin Event",adminEventTitle:"Admin Event #1 Recap",
+newsHistory:"NEWS HISTORY",
 releaseCategory:"Game Release",
 releaseTitle:"🥚 Join The Brainrot is now released!",
 releaseText:"🥚 Thank you for waiting! 'Join The Brainrot' is finally released! 🎉 Enjoy the game! ⚔️ 🐲🥚",
@@ -401,41 +424,44 @@ ability:"Ability",noResults:"No matching information found.",copyDone:"Copied!"
 // 古いニュースは削除せず、履歴として残す
 const newsHistoryData = [
   {
+    date:"2026-12-05",
+    category:"adminEventCategory",
+    title:"adminEventTitle",
+    type:"event",
+    detailsJa:[
+      "12月5日に、記念すべき第1回管理者イベントが開催されました！",
+      "イベントは30分間にわたって行われ、以下のボーナスが常に有効になっていました。",
+      "⚔️ 1.2倍ダメージ",
+      "💰 2倍キャッシュ",
+      "🥚 2倍卵ラック",
+      "🍀 2倍ボスラック",
+      "✨ その他さまざまなボーナス",
+      "イベント中盤から終了にかけては、レベル19以上の高レベルボスが出現！さらに、変異を持ったボスも登場しました。",
+      "その後、変異付きのカッパレイドボスとの戦闘が始まり、参加者全員でレイドに挑みました。",
+      "そしてイベントの最後には、参加者全員にADMIN卵が配布されました！",
+      "なお、公式Discordサーバーの雑談によると、ADMIN卵からは各エリアの☆3ボスがランダムで配布されたようです。"
+    ],
+    detailsEn:[
+      "The very first Admin Event was held on December 5!",
+      "The event lasted 30 minutes, with the following bonuses active throughout:",
+      "⚔️ 1.2× Damage",
+      "💰 2× Cash",
+      "🥚 2× Hatch Luck",
+      "🍀 2× Boss Luck",
+      "✨ Various other bonuses",
+      "From the middle of the event until the end, high-level bosses of Level 19 and above began appearing. Some bosses also appeared with mutations!",
+      "After that, a mutated Kappa Raid Boss appeared, and everyone joined the raid battle.",
+      "Finally, Admin Eggs were distributed to all participants!",
+      "According to discussions in the official Discord server, the Admin Eggs appeared to randomly reward a 3-star boss from each area."
+    ]
+  },
+  {
     date:"2026-12-03",
     category:"releaseCategory",
     title:"releaseTitle",
     text:"releaseText",
     type:"release",
     mapCode:"2548-8124-5378"
-  }
-];
-
-const eventData = [
-  {
-    date:"2026-12-05",
-    time:"18:30",
-    titleJa:"管理者 ADMIN が島にやって来る…！！",
-    titleEn:"ADMIN is coming to the island...!!",
-    detailsJa:[
-      "🎁 管理者 ADMIN が島にやって来る！",
-      "💰 Cash ×2、Boss Luck ×2、Hatch Luck ×2、Power ×1.2 のボーナス！",
-      "⚔️ LV18〜21の高レベルボスが出現！",
-      "🐲 ボスが変異して強化！倒すと変異した卵を獲得！",
-      "⚡ 18:50頃、雷をまとったカッパのレイドボスが出現！",
-      "🥚 イベント終了時、全員に Admin Egg をプレゼント！",
-      "🔑 イベント中限定のシークレットコードが登場！",
-      "🎄 19:00からは別の新イベントがスタート！"
-    ],
-    detailsEn:[
-      "🎁 Admin ADMIN visits the island!",
-      "💰 Cash ×2, Boss Luck ×2, Hatch Luck ×2, Power ×1.2 bonuses!",
-      "⚔️ High-level LV18–21 bosses appear!",
-      "🐲 Bosses mutate and become stronger. Defeat them to get mutated eggs!",
-      "⚡ Around 18:50, a lightning-clad Kappa raid boss appears!",
-      "🥚 Everyone receives an Admin Egg at the end!",
-      "🔑 A secret code is available only during the event!",
-      "🎄 Another new event starts at 19:00!"
-    ]
   }
 ];
 
@@ -483,31 +509,6 @@ function renderRanking(){
 function renderNews(){
   const t=translations[currentLanguage];
 
-  // 管理者イベント予定
-  $("eventNews").innerHTML=eventData.map(event=>{
-    const date=currentLanguage==="ja"
-      ?"2026年12月5日（土）"
-      :"December 5, 2026 (Saturday)";
-
-    const details=currentLanguage==="ja"
-      ?event.detailsJa
-      :event.detailsEn;
-
-    return `<article class="news-card event">
-      <div class="news-category">${t.eventSchedule}</div>
-      <div class="news-date">${date}</div>
-      <h2>${currentLanguage==="ja"?event.titleJa:event.titleEn}</h2>
-      <div class="event-time">${event.time}</div>
-      <div class="event-details">
-        ${details.map(detail=>`
-          <div class="event-detail-item">
-            <div>${detail}</div>
-          </div>
-        `).join("")}
-      </div>
-    </article>`;
-  }).join("");
-
   // ニュース履歴：日付が新しい順
   const sorted=[...newsHistoryData].sort((a,b)=>b.date.localeCompare(a.date));
 
@@ -520,11 +521,19 @@ function renderNews(){
       ?`<div class="map-code"><code>${item.mapCode}</code><button class="action-btn copy-map" data-code="${item.mapCode}">${t.copyCode}</button></div>`
       :"";
 
+    const details=item.detailsJa
+      ?(currentLanguage==="ja"?item.detailsJa:item.detailsEn)
+      :null;
+
+    const content=details
+      ?details.map(line=>`<p>${line}</p>`).join("")
+      :`<p>${t[item.text]||item.text}</p>`;
+
     return `<article class="news-card ${item.type||""}">
       <div class="news-category">${t[item.category]||item.category}</div>
       <div class="news-date">${date}</div>
       <h2>${t[item.title]||item.title}</h2>
-      <p>${t[item.text]||item.text}</p>
+      ${content}
       ${mapCode}
     </article>`;
   }).join("");
@@ -591,7 +600,9 @@ const searchEntries=[
   {title:"TUTORIAL / 基本",text:"ボス 卵 ふ化 基地 チーム 戦い方"},
   {title:"TUTORIAL / リバース",text:"リバース 必要キャラ お金 リセット キャラクター 残る"},
   {title:"TUTORIAL / オートバトル",text:"オートバトル 自動 ゾーン 敵 移動 解除"},
-  {title:"NEWS / 管理者イベント",text:"管理者イベント 予定 12月5日 18時30分"},
+  {title:"TUTORIAL / CODE",text:"CODE コード 52817 903684 キャッシュ 25000 Cash"},
+  {title:"TUTORIAL / コツ",text:"管理者イベント 卵 ラック Luck ためる 一気に開ける レア キャラクター"},
+  {title:"NEWS / 管理者イベント1回目",text:"管理者イベント 第1回 12月5日 30分間 1.2倍ダメージ 2倍キャッシュ 2倍卵ラック 2倍ボスラック レベル19 変異 カッパ レイド ADMIN卵"},
   {title:"NEWS / ゲーム公開",text:"公開 リリース マップコード 2548-8124-5378"},
   {title:"CREDITS",text:"Yoca しれぼく へむちゃんねる サイト制作 マップ製作"}
 ];
